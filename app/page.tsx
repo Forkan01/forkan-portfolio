@@ -37,8 +37,9 @@ type ShowcaseProject = {
   highlights: string[];
   tech: string[];
   github: string;
-  videoId: string;
-  videoLabel: string;
+  videoId?: string;
+  videoLabel?: string;
+  results?: { accuracy: string; classes: string; images: string; matrix: string; notebook: string; testing: string };
   theme: "green" | "blue";
   architecture?: boolean;
 };
@@ -70,6 +71,25 @@ const showcase: ShowcaseProject[] = [
     videoLabel: "AI gameplay and testing",
     theme: "blue",
     architecture: true,
+  },
+  {
+    title: "Agricultural Plant & Disease Detection",
+    subtitle: "Deep Learning · Autonomous Systems",
+    category: "COMPUTER VISION · MACHINE LEARNING · AUTONOMOUS SYSTEMS",
+    description: "Academic team project exploring agricultural perception for coordinated autonomous systems. The implemented model classifies crop and weed images; disease and parasite detection were broader project objectives, not validated outputs of this classifier.",
+    contribution: "Autonomous Systems B · Group D. My documented milestone work includes timed Petri-net models, a Jupyter data-table exercise and the overall use-case diagram. Model results are from the team notebooks.",
+    highlights: ["ResNet-50 image classification using fastai and PyTorch", "Random validation split and augmented 224 × 224 image batches", "OpenCV HSV masking for green-plant segmentation before inference", "Validation using error rate, top-loss analysis and confusion matrix"],
+    tech: ["Python", "fastai", "PyTorch", "ResNet-50", "OpenCV", "Jupyter", "TAPAAL"],
+    github: "https://github.com/Forkan01/Autonomous-Systems-B-Lab_Group-D",
+    theme: "green",
+    results: {
+      accuracy: "94.87%",
+      classes: "12",
+      images: "5,659",
+      matrix: "/projects/plant-confusion-matrix.png",
+      notebook: "https://github.com/Forkan01/Autonomous-Systems-B-Lab_Group-D/blob/main/Implementation/Jupyternotebook_code/Modeling_Training.ipynb",
+      testing: "https://github.com/Forkan01/Autonomous-Systems-B-Lab_Group-D/blob/main/Implementation/Jupyternotebook_code/Testing.ipynb",
+    },
   },
 ];
 
@@ -177,14 +197,6 @@ const moreProjects: Project[] = [
     categories: ["Games"],
     style: "purple", art: "dragon",
     github: "https://github.com/Forkan01/Dragon-Slayer-GODOT",
-  },
-  {
-    title: "Drone Farming AI", subtitle: "Plant and weed detection",
-    description: "Team coursework on deep-learning model training and verification for agricultural plant and weed detection.",
-    tech: ["Deep Learning", "Computer Vision", "Drone"],
-    categories: ["AI / ML", "Research", "Embedded"],
-    style: "green", art: "drone",
-    github: "https://github.com/Forkan01/Autonomous-Systems-B-Lab_Group-D",
   },
   {
     title: "Brain Boost Prototype", subtitle: "AI puzzle app prototype",
@@ -302,8 +314,25 @@ function ShowcaseCard({ project }: { project: ShowcaseProject }) {
         )}
         <p className="showcase-contribution">{project.contribution}</p>
         <div className="tech-tags">{project.tech.map(tech => <span key={tech}>{tech}</span>)}</div>
-        <div className="showcase-actions"><IconLink href={project.github} primary><Github size={16} aria-hidden="true"/> GitHub repository</IconLink></div>
+        <div className="showcase-actions"><IconLink href={project.github} primary><Github size={16} aria-hidden="true"/> GitHub repository</IconLink>{project.results && <IconLink href={project.results.testing}>Testing notebook</IconLink>}</div>
       </div>
+      {project.results ? (
+        <div className="showcase-media plant-results">
+          <div className="showcase-video-heading"><ScanEye size={18} aria-hidden="true"/><strong>Model validation</strong><span>NOTEBOOK RESULTS</span></div>
+          <div className="plant-metrics">
+            <div><b>{project.results.accuracy}</b><span>Validation accuracy</span></div>
+            <div><b>{project.results.classes}</b><span>Plant classes</span></div>
+            <div><b>{project.results.images}</b><span>Dataset images</span></div>
+          </div>
+          <figure className="plant-matrix">
+            <a href={project.results.matrix} target="_blank" rel="noopener noreferrer" aria-label="Open full-size validation confusion matrix">
+              <img src={project.results.matrix} alt="ResNet-50 validation confusion matrix for 12 crop and weed classes; most predictions lie on the diagonal, with notable confusion between black-grass and loose silky-bent." width={600} height={600} loading="lazy" decoding="async"/>
+            </a>
+            <figcaption>Actual confusion matrix saved in the team training notebook. Click to enlarge.</figcaption>
+          </figure>
+          <div className="showcase-video-footer"><p>Recorded validation result after seven epochs; not an independent field-test or disease-detection accuracy.</p><a href={project.results.notebook} target="_blank" rel="noopener noreferrer">Training notebook <ArrowUpRight size={16} aria-hidden="true"/></a></div>
+        </div>
+      ) : project.videoId ? (
       <div className="showcase-media">
         <div className="showcase-video-heading"><Video size={18} aria-hidden="true"/><strong>{project.videoLabel}</strong><span>PROJECT VIDEO</span></div>
         <div className="showcase-player">
@@ -324,6 +353,7 @@ function ShowcaseCard({ project }: { project: ShowcaseProject }) {
         </div>
         <div className="showcase-video-footer"><p>Video player loads on request. Playback is not automatic.</p><a href={watchUrl} target="_blank" rel="noopener noreferrer">Watch on YouTube <ArrowUpRight size={16} aria-hidden="true"/></a></div>
       </div>
+      ) : null}
     </article>
   );
 }
@@ -442,7 +472,7 @@ export default function Home() {
         <div className="site-container">
           <div className="section-heading">
             <div><span className="section-label">SELECTED ENGINEERING WORK</span><h2 id="showcase-title">Engineering <em>Showcase</em></h2>
-              <p>Practical robotics and machine learning projects, with real competition and test demonstrations.</p></div>
+              <p>Practical robotics and machine learning projects, with real competition videos, test demonstrations and model-validation results.</p></div>
           </div>
           <div className="showcase-list">{showcase.map(project => <ShowcaseCard key={project.title} project={project}/>)}</div>
         </div>

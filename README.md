@@ -21,7 +21,7 @@ The site deliberately avoids API keys, databases and live generation calls.
 ## Page structure
 
 1. **About / Hero** — introduction, profile picture, social links and quick facts
-2. **Engineering Showcase** — Precision Farming Robot and Deep Reinforcement Learning for Gaming, with user-activated video players
+2. **Engineering Showcase** — Precision Farming Robot, Deep Reinforcement Learning for Gaming and Agricultural Plant & Disease Detection, with videos or genuine notebook results
 3. **Featured Projects** — eight selected projects, four per row on most laptop/desktop screens
 4. **More Projects** — compact category-filtered gallery
 5. **Skills & Technologies**
@@ -34,6 +34,7 @@ The **About** navbar link returns to the hero rather than jumping below projects
 
 - Precision Farming Robot — [team repository](https://github.com/Neaz145126/Team-4), [competition video](https://youtu.be/iX7sIKOKPbo).
 - Deep Reinforcement Learning for Gaming — [repository](https://github.com/Forkan01/Automatic-Game-Playing-with-DL--Autonomous-Sys.-B), [test demo](https://youtu.be/1IJDDS-OBSI).
+- Agricultural Plant & Disease Detection — [team repository](https://github.com/Forkan01/Autonomous-Systems-B-Lab_Group-D), ResNet-50/fastai crop and weed classification with 94.87% recorded validation accuracy over 12 classes and 5,659 source images. The card includes the original confusion matrix from the training notebook and links to training and testing notebooks. Disease detection was a wider project objective, not a validated classifier output.
 
 Videos use lazy thumbnail images and click-to-load YouTube privacy-enhanced players with no autoplay and a direct watch link. If embedding is disabled by the video owner, use the direct link.
 

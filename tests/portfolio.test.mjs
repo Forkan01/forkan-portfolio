@@ -197,3 +197,21 @@ test("showcase video loads only after user action and has an external fallback",
   assert.match(css, /\.showcase-player \{[^}]*aspect-ratio: 16 \/ 9/);
   assert.match(css, /@media \(max-width: 780px\) \{\s*\.showcase-card \{ grid-template-columns: 1fr/);
 });
+
+
+test("agricultural vision project uses actual notebook results without duplicating Drone Farming AI", () => {
+  const top = page.slice(page.indexOf("const showcase: ShowcaseProject[]"), page.indexOf("const featured: Project[]"));
+  assert.match(top, /title: "Agricultural Plant & Disease Detection"/);
+  assert.match(top, /accuracy: "94\.87%"/);
+  assert.match(top, /classes: "12"/);
+  assert.match(top, /images: "5,659"/);
+  assert.match(top, /ResNet-50/);
+  assert.match(top, /not validated outputs of this classifier/);
+  assert.match(top, /Modeling_Training\.ipynb/);
+  assert.match(top, /Testing\.ipynb/);
+  assert.doesNotMatch(page, /title: "Drone Farming AI"/);
+  assert.ok(existsSync(join(root, "public/projects/plant-confusion-matrix.png")));
+  assert.match(page, /project\.results \? \(/);
+  assert.match(page, /not an independent field-test or disease-detection accuracy/);
+  assert.match(css, /\.plant-metrics/);
+});
