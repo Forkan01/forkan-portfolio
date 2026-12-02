@@ -6,7 +6,7 @@ import {
   ArrowRight, ArrowUpRight, BrainCircuit, BriefcaseBusiness, Check,
   Code2, ExternalLink, FileText, Github,
   GraduationCap, Layers3, Linkedin, Mail, Menu, MonitorCog, Rocket,
-  ScanEye, Video, Languages, Gamepad2, LockKeyhole, Phone, X,
+  ScanEye, Video, Languages, Gamepad2, LockKeyhole, Phone, X, Cpu, Box, Workflow,
 } from "lucide-react";
 
 type Category = "Web Apps" | "Games" | "AI / ML" | "Systems" | "Embedded" | "Research" | "Mobile Apps";
@@ -227,10 +227,14 @@ const moreProjects: Project[] = [
 const filters = ["All", "Web Apps", "Games", "AI / ML", "Systems", "Embedded", "Research", "Mobile Apps"] as const;
 type Filter = (typeof filters)[number];
 const skillGroups = [
-  { title: "Languages", icon: Code2, color: "blue", items: ["Python", "TypeScript", "JavaScript", "C / C++", "Dart", "Kotlin", "SQL", "GDScript"] },
-  { title: "Apps & Web", icon: Layers3, color: "green", items: ["Next.js", "React", "React Native", "Expo", "Flutter", "Supabase", "REST APIs"] },
-  { title: "AI & Data", icon: BrainCircuit, color: "red", items: ["Deep Learning", "Reinforcement Learning", "Computer Vision", "LLM APIs", "Data Processing"] },
-  { title: "Systems & Tools", icon: MonitorCog, color: "yellow", items: ["Linux", "Git", "Docker", "ROS / ROS2", "CARLA", "Godot", "Unity"] },
+  { title: "Programming Languages", icon: Code2, color: "blue", items: ["Python", "TypeScript", "JavaScript", "C / C++", "Dart", "Kotlin", "SQL", "GDScript"] },
+  { title: "AI & Machine Learning", icon: BrainCircuit, color: "red", items: ["Deep Learning", "Reinforcement Learning", "DQN", "PyTorch", "fastai", "ResNet-50", "Model Evaluation", "LLM APIs"] },
+  { title: "Computer Vision & Data", icon: ScanEye, color: "cyan", items: ["Computer Vision", "OpenCV", "Image Classification", "Image Segmentation", "Data Augmentation", "Data Processing", "Jupyter Notebook"] },
+  { title: "Robotics & Embedded Systems", icon: Cpu, color: "green", items: ["Robotics", "Arduino", "Embedded Systems", "Sensor Integration", "ROS / ROS2", "CARLA"] },
+  { title: "Mechanical Design & CAD", icon: Box, color: "yellow", items: ["SolidWorks", "Tinkercad", "Mechanical Design", "3D Modelling"] },
+  { title: "Systems Engineering", icon: Workflow, color: "purple", items: ["TAPAAL", "Petri Nets", "Use Case Modelling", "System Architecture", "Verification & Validation"] },
+  { title: "Software & Web Development", icon: Layers3, color: "blue", items: ["Next.js", "React", "React Native", "Expo", "Flutter", "Supabase", "REST APIs"] },
+  { title: "Development & Game Tools", icon: Gamepad2, color: "green", items: ["Git", "Linux", "Docker", "Godot", "Unity", "Pygame"] },
 ];
 
 function ProjectArt({ project }: { project: Project }) {
@@ -504,7 +508,7 @@ export default function Home() {
 
       <section className="section skills-section" id="skills" aria-labelledby="skills-title">
         <div className="site-container">
-          <div className="section-heading"><div><span className="section-label">TOOLBOX</span><h2 id="skills-title">Skills &amp; <em>Technologies</em></h2><p>Tools and technologies I use across coding, engineering and experimentation.</p></div></div>
+          <div className="section-heading"><div><span className="section-label">TOOLBOX</span><h2 id="skills-title">Skills &amp; <em>Technologies</em></h2><p>Programming, machine learning, robotics and systems engineering — tools and methods used across personal projects, research and academic team work.</p></div></div>
           <div className="skills-grid">{skillGroups.map(group => <article key={group.title} className={"skill-card skill-" + group.color}><div className="skill-card-heading"><span className="skill-icon"><group.icon size={21}/></span><h3>{group.title}</h3></div><div className="skill-chips">{group.items.map(s => <span key={s}>{s}</span>)}</div></article>)}</div>
         </div>
       </section>

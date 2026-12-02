@@ -215,3 +215,20 @@ test("agricultural vision project uses actual notebook results without duplicati
   assert.match(page, /not an independent field-test or disease-detection accuracy/);
   assert.match(css, /\.plant-metrics/);
 });
+
+
+test("engineering toolbox contains eight categories and retains existing skills", () => {
+  const block = page.match(/const skillGroups = \[([\s\S]*?)\n\];/);
+  assert.ok(block);
+  const titles = [...block[1].matchAll(/title: "([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(titles, ["Programming Languages", "AI & Machine Learning", "Computer Vision & Data", "Robotics & Embedded Systems", "Mechanical Design & CAD", "Systems Engineering", "Software & Web Development", "Development & Game Tools"]);
+  const items = [...block[1].matchAll(/items: (\[[^\n]*?\])/g)].flatMap(m => JSON.parse(m[1]));
+  for (const skill of ["Python", "TypeScript", "JavaScript", "C / C++", "Dart", "Kotlin", "SQL", "GDScript", "Next.js", "React", "React Native", "Expo", "Flutter", "Supabase", "REST APIs", "Deep Learning", "Reinforcement Learning", "Computer Vision", "LLM APIs", "Data Processing", "Linux", "Git", "Docker", "ROS / ROS2", "CARLA", "Godot", "Unity", "PyTorch", "fastai", "ResNet-50", "DQN", "OpenCV", "Image Classification", "Image Segmentation", "Data Augmentation", "Model Evaluation", "Jupyter Notebook", "Robotics", "Arduino", "Embedded Systems", "Sensor Integration", "SolidWorks", "Tinkercad", "Mechanical Design", "3D Modelling", "TAPAAL", "Petri Nets", "Use Case Modelling", "System Architecture", "Verification & Validation", "Pygame"]) {
+    assert.ok(items.includes(skill), "Missing skill: " + skill);
+  }
+  assert.equal(new Set(items).size, items.length);
+  assert.match(page, /academic team work/);
+  assert.match(css, /\.skills-grid \{ grid-template-columns: repeat\(4,minmax\(0,1fr\)\); \}/);
+  assert.match(css, /\.skill-cyan \.skill-icon/);
+  assert.match(css, /\.skill-purple \.skill-icon/);
+});

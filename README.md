@@ -24,7 +24,7 @@ The site deliberately avoids API keys, databases and live generation calls.
 2. **Engineering Showcase** — Precision Farming Robot, Deep Reinforcement Learning for Gaming and Agricultural Plant & Disease Detection, with videos or genuine notebook results
 3. **Featured Projects** — eight selected projects, four per row on most laptop/desktop screens
 4. **More Projects** — compact category-filtered gallery
-5. **Skills & Technologies**
+5. **Skills & Technologies** — eight categories covering programming, AI/ML, computer vision and data, robotics and embedded systems, CAD, systems engineering, web development and game/development tools
 6. **Education & Experience** — includes a research anchor for autonomous driving
 7. **Contact & footer**
 

@@ -486,3 +486,20 @@ h2 em { font-style: normal; color: #3268ec; }
 .plant-matrix figcaption { margin-top: 8px; color: #53647b; font-size: 11px; line-height: 1.5; }
 .plant-results .showcase-video-footer { align-items: flex-start; }
 .showcase-actions { flex-wrap: wrap; gap: 8px; }
+
+
+/* Expanded engineering toolbox: eight responsive skill categories. */
+.skill-card { min-width: 0; }
+.skill-card-heading { align-items: center; min-height: 44px; }
+.skill-icon { flex: 0 0 37px; }
+.skill-card h3 { line-height: 1.3; overflow-wrap: anywhere; }
+.skill-chips span { max-width: 100%; overflow-wrap: anywhere; line-height: 1.35; }
+.skill-cyan .skill-icon { color: #087c91; background: #e3f6fa; }
+.skill-purple .skill-icon { color: #7651c2; background: #f0eaff; }
+@media (min-width: 1151px) {
+  .skills-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@media (max-width: 540px) {
+  .skill-card { padding: 16px; }
+  .skill-card-heading { min-height: 37px; margin-bottom: 12px; }
+}
