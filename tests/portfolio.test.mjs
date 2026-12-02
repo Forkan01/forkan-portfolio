@@ -11,13 +11,12 @@ const features = page.match(/const featured: Project\[\] = \[([\s\S]*?)\n\];/);
 assert.ok(features, "Featured projects array must be present");
 const featuredNames = [...features[1].matchAll(/^\s+title:\s+"([^"]+)"/gm)].map((match) => match[1]);
 
-test("all nine featured projects appear in the requested order", () => {
+test("all eight featured projects appear in the requested order", () => {
   assert.deepEqual(featuredNames, [
     "Particle Engine AI",
     "DOT AI",
     "Scene Studio",
     "LearnTranslate",
-    "Deep Reinforcement Learning for Gaming",
     "Autonomous Driving Research",
     "Studly Prototype",
     "DragonLume",
@@ -68,7 +67,6 @@ test("verified GitHub links are attached to the corresponding featured project",
   const matches = [
     ["DOT AI", "https://github.com/Forkan01/dot-ai", true],
     ["LearnTranslate", "https://github.com/Forkan01/learntranslate", false],
-    ["Deep Reinforcement Learning for Gaming", "https://github.com/Forkan01/Automatic-Game-Playing-with-DL--Autonomous-Sys.-B", false],
     ["Autonomous Driving Research", "https://github.com/Forkan01/HSHL_Research", false],
     ["DragonLume", "https://github.com/Forkan01/Dragonlume", true],
     ["PyDangeon", "https://github.com/Forkan01/PyDangeon", true],
@@ -163,4 +161,39 @@ test("Particle Engine AI is first and has both production links and its own illu
   assert.match(page,/href=\{project\.educationDemo\}>Education Demo/);
   assert.match(page,/project\.art === "particle"/);
   assert.match(css,/\.art-particle/);
+});
+
+
+test("engineering showcase promotes both projects without gallery duplicates", () => {
+  const featuredStart = page.indexOf('const featured: Project[]');
+  const moreStart = page.indexOf('const moreProjects: Project[]');
+  const filtersStart = page.indexOf('const filters');
+  const top = page.slice(page.indexOf('const showcase: ShowcaseProject[]'), featuredStart);
+  const galleries = page.slice(featuredStart, filtersStart);
+  assert.ok(top.indexOf('title: "Precision Farming Robot"') < top.indexOf('title: "Deep Reinforcement Learning for Gaming"'));
+  for (const title of ["Precision Farming Robot", "Deep Reinforcement Learning for Gaming"]) {
+    assert.ok(top.includes('title: "' + title + '"'));
+    assert.ok(!galleries.includes('title: "' + title + '"'));
+  }
+  assert.ok(moreStart > featuredStart);
+  assert.ok(top.includes("https://github.com/Neaz145126/Team-4"));
+  assert.ok(top.includes("https://github.com/Forkan01/Automatic-Game-Playing-with-DL--Autonomous-Sys.-B"));
+  assert.ok(page.indexOf('id="projects" aria-labelledby="showcase-title"') < page.indexOf('id="featured-projects"'));
+  assert.ok(top.includes('videoId: "iX7sIKOKPbo"'));
+  assert.ok(top.includes('videoId: "1IJDDS-OBSI"'));
+  assert.match(page, /showcase\.map\(project => <ShowcaseCard/);
+});
+
+test("showcase video loads only after user action and has an external fallback", () => {
+  const card = page.slice(page.indexOf("function ShowcaseCard"), page.indexOf("function FeaturedCard"));
+  assert.match(card, /useState\(false\)/);
+  assert.match(card, /\{loaded \? \(/);
+  assert.match(card, /onClick=\{\(\) => setLoaded\(true\)\}/);
+  assert.match(card, /youtube-nocookie\.com\/embed\//);
+  assert.doesNotMatch(card, /autoplay=1/);
+  assert.match(card, /allowFullScreen/);
+  assert.match(card, /Watch on YouTube/);
+  assert.match(card, /onError=\{\(\) => setThumbnailFailed\(true\)\}/);
+  assert.match(css, /\.showcase-player \{[^}]*aspect-ratio: 16 \/ 9/);
+  assert.match(css, /@media \(max-width: 780px\) \{\s*\.showcase-card \{ grid-template-columns: 1fr/);
 });

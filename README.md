@@ -21,20 +21,28 @@ The site deliberately avoids API keys, databases and live generation calls.
 ## Page structure
 
 1. **About / Hero** — introduction, profile picture, social links and quick facts
-2. **Featured Projects** — eight selected projects, four per row on most laptop/desktop screens
-3. **More Projects** — compact category-filtered gallery
-4. **Skills & Technologies**
-5. **Education & Experience** — includes a research anchor for autonomous driving
-6. **Contact & footer**
+2. **Engineering Showcase** — Precision Farming Robot and Deep Reinforcement Learning for Gaming, with user-activated video players
+3. **Featured Projects** — eight selected projects, four per row on most laptop/desktop screens
+4. **More Projects** — compact category-filtered gallery
+5. **Skills & Technologies**
+6. **Education & Experience** — includes a research anchor for autonomous driving
+7. **Contact & footer**
 
 The **About** navbar link returns to the hero rather than jumping below projects. Mobile navigation closes on link selection or Escape.
 
+## Engineering showcase
+
+- Precision Farming Robot — [team repository](https://github.com/Neaz145126/Team-4), [competition video](https://youtu.be/iX7sIKOKPbo).
+- Deep Reinforcement Learning for Gaming — [repository](https://github.com/Forkan01/Automatic-Game-Playing-with-DL--Autonomous-Sys.-B), [test demo](https://youtu.be/1IJDDS-OBSI).
+
+Videos use lazy thumbnail images and click-to-load YouTube privacy-enhanced players with no autoplay and a direct watch link. If embedding is disabled by the video owner, use the direct link.
+
 ## Featured projects
 
-1. DOT AI — in development
-2. Scene Studio — JSON-powered infographic/video editor ([Live Demo](https://scene-studio-beige.vercel.app/))
-3. LearnTranslate — in development
-4. Deep Reinforcement Learning for Gaming — *Snake AI local*
+1. Particle Engine AI — [Playground](https://particle-ai-ochre.vercel.app/) and [Education demo](https://particle-ai-ochre.vercel.app/education)
+2. DOT AI — in development
+3. Scene Studio — JSON-powered infographic/video editor ([Live Demo](https://scene-studio-beige.vercel.app/))
+4. LearnTranslate — in development
 5. Autonomous Driving Research — links to research experience
 6. Studly Prototype — live prototype link
 7. DragonLume — original game in development (private repository)

@@ -28,6 +28,51 @@ type Project = {
   details?: string;
 };
 
+type ShowcaseProject = {
+  title: string;
+  subtitle: string;
+  category: string;
+  description: string;
+  contribution: string;
+  highlights: string[];
+  tech: string[];
+  github: string;
+  videoId: string;
+  videoLabel: string;
+  theme: "green" | "blue";
+  architecture?: boolean;
+};
+
+const showcase: ShowcaseProject[] = [
+  {
+    title: "Precision Farming Robot",
+    subtitle: "University robotics team project",
+    category: "ROBOTICS · EMBEDDED SYSTEMS · MECHANICAL DESIGN",
+    description: "A precision farming robot developed as part of a university engineering team project, combining mechanical design, sensing and embedded control.",
+    contribution: "Team member · repository includes my activity diagram, block diagram and Tinkercad design. The technical highlights below describe the team project.",
+    highlights: ["Line following and obstacle avoidance", "Arduino-based embedded control and sensors", "SolidWorks assemblies and 3D-printable parts", "Systems engineering diagrams and documentation"],
+    tech: ["Arduino", "Embedded Systems", "SolidWorks", "Tinkercad", "Robotics"],
+    github: "https://github.com/Neaz145126/Team-4",
+    videoId: "iX7sIKOKPbo",
+    videoLabel: "Competition day",
+    theme: "green",
+  },
+  {
+    title: "Deep Reinforcement Learning for Gaming",
+    subtitle: "Snake AI local",
+    category: "MACHINE LEARNING · NEURAL NETWORKS · REINFORCEMENT LEARNING",
+    description: "A Deep Q-learning agent trained to play Snake using a custom game environment, state representation, reward-based decisions and iterative training.",
+    contribution: "Academic team project · the repository contains the training agent, model, game environment and training recordings.",
+    highlights: ["11 state inputs encoding direction, hazards and food", "Three possible movement decisions", "Experience replay and exploration/exploitation", "PyTorch training and score tracking"],
+    tech: ["Python", "PyTorch", "Deep Q-Learning", "Pygame"],
+    github: "https://github.com/Forkan01/Automatic-Game-Playing-with-DL--Autonomous-Sys.-B",
+    videoId: "1IJDDS-OBSI",
+    videoLabel: "AI gameplay and testing",
+    theme: "blue",
+    architecture: true,
+  },
+];
+
 const featured: Project[] = [
   {
     title: "Particle Engine AI",
@@ -66,15 +111,6 @@ const featured: Project[] = [
     categories: ["Web Apps", "AI / ML"],
     style: "green", art: "translate", status: "In development",
     github: "https://github.com/Forkan01/learntranslate",
-  },
-  {
-    title: "Deep Reinforcement Learning for Gaming",
-    subtitle: "Snake AI local",
-    description: "PyTorch Q-learning agent with 11 state inputs, three possible actions, experience replay, and score tracking during self-play training.",
-    tech: ["Python", "PyTorch", "Deep RL", "Pygame"],
-    categories: ["AI / ML", "Games"],
-    style: "red", art: "snake",
-    github: "https://github.com/Forkan01/Automatic-Game-Playing-with-DL--Autonomous-Sys.-B",
   },
   {
     title: "Autonomous Driving Research",
@@ -167,14 +203,6 @@ const moreProjects: Project[] = [
     demo: "https://quest-for-life-ai.lovable.app/",
   },
   {
-    title: "Precision Farming Robot", subtitle: "Embedded robotics project",
-    description: "Team engineering project for an agricultural robot.",
-    tech: ["Robotics", "Embedded", "Engineering"],
-    categories: ["Embedded", "Systems"],
-    style: "yellow", art: "embedded",
-    github: "https://github.com/Neaz145126/Team-4",
-  },
-  {
     title: "Snake Game in C", subtitle: "Classic game programming",
     description: "Team C programming project implementing classic Snake gameplay.",
     tech: ["C", "Game Development"],
@@ -251,11 +279,60 @@ function IconLink({ href, children, primary = false, privateRepo = false }: { hr
   );
 }
 
+function ShowcaseCard({ project }: { project: ShowcaseProject }) {
+  const [loaded, setLoaded] = useState(false);
+  const [thumbnailFailed, setThumbnailFailed] = useState(false);
+  const watchUrl = "https://www.youtube.com/watch?v=" + project.videoId;
+  return (
+    <article className={"showcase-card showcase-" + project.theme}>
+      <div className="showcase-copy">
+        <div className="showcase-kicker">{project.theme === "green" ? <MonitorCog size={18} aria-hidden="true"/> : <BrainCircuit size={18} aria-hidden="true"/>}<span>{project.category}</span></div>
+        <h3>{project.title}</h3>
+        <p className="showcase-subtitle">{project.subtitle}</p>
+        <p className="showcase-description">{project.description}</p>
+        <ul className="showcase-highlights">
+          {project.highlights.map(item => <li key={item}><Check size={16} aria-hidden="true"/><span>{item}</span></li>)}
+        </ul>
+        {project.architecture && (
+          <div className="showcase-network" aria-label="Neural network: 11 inputs, 256 hidden ReLU units, 3 outputs">
+            <div><b>11</b><span>State inputs</span></div><ArrowRight size={16} aria-hidden="true"/>
+            <div><b>256</b><span>Hidden · ReLU</span></div><ArrowRight size={16} aria-hidden="true"/>
+            <div><b>3</b><span>Actions</span></div>
+          </div>
+        )}
+        <p className="showcase-contribution">{project.contribution}</p>
+        <div className="tech-tags">{project.tech.map(tech => <span key={tech}>{tech}</span>)}</div>
+        <div className="showcase-actions"><IconLink href={project.github} primary><Github size={16} aria-hidden="true"/> GitHub repository</IconLink></div>
+      </div>
+      <div className="showcase-media">
+        <div className="showcase-video-heading"><Video size={18} aria-hidden="true"/><strong>{project.videoLabel}</strong><span>PROJECT VIDEO</span></div>
+        <div className="showcase-player">
+          {loaded ? (
+            <iframe
+              src={"https://www.youtube-nocookie.com/embed/" + project.videoId + "?rel=0"}
+              title={project.title + " — " + project.videoLabel}
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          ) : (
+            <button type="button" className="showcase-video-trigger" onClick={() => setLoaded(true)} aria-label={"Load video player for " + project.title}>
+              {!thumbnailFailed && <img className="showcase-thumbnail" src={"https://i.ytimg.com/vi/" + project.videoId + "/hqdefault.jpg"} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setThumbnailFailed(true)}/>}
+              <span className="showcase-video-overlay"><span className="showcase-play" aria-hidden="true">▶</span><strong>Load video player</strong><small>{project.videoLabel}</small></span>
+            </button>
+          )}
+        </div>
+        <div className="showcase-video-footer"><p>Video player loads on request. Playback is not automatic.</p><a href={watchUrl} target="_blank" rel="noopener noreferrer">Watch on YouTube <ArrowUpRight size={16} aria-hidden="true"/></a></div>
+      </div>
+    </article>
+  );
+}
+
 function FeaturedCard({ project, index }: { project: Project; index: number }) {
-  const Icon = [Layers3, Rocket, Video, Languages, BrainCircuit, ScanEye, GraduationCap, Gamepad2, Code2][index] ?? Code2;
+  const Icon = [Layers3, Rocket, Video, Languages, ScanEye, GraduationCap, Gamepad2, Code2][index] ?? Code2;
   return (
     <article className={"featured-card tone-" + project.style}>
-      <div className="featured-category"><span className="category-icon"><Icon size={18}/></span><span>{["VISUAL ENGINE + EDTECH", "AI + SOFTWARE ENGINEERING", "INFOGRAPHICS + VIDEO", "EDTECH + LANGUAGES", "ALGORITHMS + AI", "RESEARCH + SYSTEMS", "EDTECH + PRODUCT", "GAME DEVELOPMENT", "EDTECH + GAME DEVELOPMENT"][index] ?? "PROJECT"}</span></div>
+      <div className="featured-category"><span className="category-icon"><Icon size={18}/></span><span>{["VISUAL ENGINE + EDTECH", "AI + SOFTWARE ENGINEERING", "INFOGRAPHICS + VIDEO", "EDTECH + LANGUAGES", "RESEARCH + SYSTEMS", "EDTECH + PRODUCT", "GAME DEVELOPMENT", "EDTECH + GAME DEVELOPMENT"][index] ?? "PROJECT"}</span></div>
       <h3>{project.title}</h3>
       <p className="project-subtitle">{project.subtitle}</p>
       {project.status && <span className="project-status">{project.status}</span>}
@@ -361,7 +438,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section featured-section" id="projects" aria-labelledby="featured-title">
+      <section className="section engineering-showcase" id="projects" aria-labelledby="showcase-title">
+        <div className="site-container">
+          <div className="section-heading">
+            <div><span className="section-label">SELECTED ENGINEERING WORK</span><h2 id="showcase-title">Engineering <em>Showcase</em></h2>
+              <p>Practical robotics and machine learning projects, with real competition and test demonstrations.</p></div>
+          </div>
+          <div className="showcase-list">{showcase.map(project => <ShowcaseCard key={project.title} project={project}/>)}</div>
+        </div>
+      </section>
+
+      <section className="section featured-section" id="featured-projects" aria-labelledby="featured-title">
         <div className="site-container">
           <div className="section-heading featured-heading">
             <div><span className="section-label">PROJECTS</span><h2 id="featured-title">Featured <em>Projects</em></h2>
