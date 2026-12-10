@@ -95,6 +95,15 @@ const showcase: ShowcaseProject[] = [
 
 const featured: Project[] = [
   {
+    title: "ForkBots",
+    subtitle: "Robotics engineering workspace & AI assistant",
+    description: "Browser-first robotics workspace for component planning, logical circuits, Arduino firmware simulation, mechanical assemblies and digital-twin previews. Supports structured external AI proposals with explicit approval and rollback. Educational release candidate; full physics and live AI integration remain future work.",
+    tech: ["Next.js", "TypeScript", "Arduino", "Simulation", "AI Workflows"],
+    categories: ["Web Apps", "Systems", "Embedded", "AI / ML"],
+    style: "blue", art: "embedded", status: "In development",
+    github: "https://github.com/Forkan01/ForkBots",
+  },
+  {
     title: "Particle Engine AI",
     subtitle: "Interactive particle engine & visual learning",
     description: "Browser-based particle playground with 78 procedural formations, smooth morphing, adaptive detail up to 12,000 particles, and five interactive science and mathematics lessons. Runs locally without AI APIs.",
@@ -228,13 +237,13 @@ const filters = ["All", "Web Apps", "Games", "AI / ML", "Systems", "Embedded", "
 type Filter = (typeof filters)[number];
 const skillGroups = [
   { title: "Programming Languages", icon: Code2, color: "blue", items: ["Python", "TypeScript", "JavaScript", "C / C++", "Dart", "Kotlin", "SQL", "GDScript"] },
-  { title: "AI & Machine Learning", icon: BrainCircuit, color: "red", items: ["Deep Learning", "Reinforcement Learning", "DQN", "PyTorch", "fastai", "ResNet-50", "Model Evaluation", "LLM APIs"] },
+  { title: "AI & Machine Learning", icon: BrainCircuit, color: "red", items: ["Deep Learning", "Reinforcement Learning", "DQN", "PyTorch", "fastai", "ResNet-50", "Model Evaluation", "LLM APIs", "Structured AI Outputs"] },
   { title: "Computer Vision & Data", icon: ScanEye, color: "cyan", items: ["Computer Vision", "OpenCV", "Image Classification", "Image Segmentation", "Data Augmentation", "Data Processing", "Jupyter Notebook"] },
   { title: "Robotics & Embedded Systems", icon: Cpu, color: "green", items: ["Robotics", "Arduino", "Embedded Systems", "Sensor Integration", "ROS / ROS2", "CARLA"] },
   { title: "Mechanical Design & CAD", icon: Box, color: "yellow", items: ["SolidWorks", "Tinkercad", "Mechanical Design", "3D Modelling"] },
-  { title: "Systems Engineering", icon: Workflow, color: "purple", items: ["TAPAAL", "Petri Nets", "Use Case Modelling", "System Architecture", "Verification & Validation"] },
-  { title: "Software & Web Development", icon: Layers3, color: "blue", items: ["Next.js", "React", "React Native", "Expo", "Flutter", "Supabase", "REST APIs"] },
-  { title: "Development & Game Tools", icon: Gamepad2, color: "green", items: ["Git", "Linux", "Docker", "Godot", "Unity", "Pygame"] },
+  { title: "Systems Engineering", icon: Workflow, color: "purple", items: ["TAPAAL", "Petri Nets", "Use Case Modelling", "System Architecture", "Modular Software Design", "Verification & Validation"] },
+  { title: "Software & Web Development", icon: Layers3, color: "blue", items: ["Next.js", "React", "React Native", "Expo", "Flutter", "Supabase", "REST APIs", "PostgreSQL", "Redis", "Vercel"] },
+  { title: "Development & Game Tools", icon: Gamepad2, color: "green", items: ["Git", "Linux", "Docker (fundamentals)", "GitHub Actions", "Vitest", "Codex", "Godot", "Unity", "Pygame"] },
 ];
 
 function ProjectArt({ project }: { project: Project }) {
@@ -258,7 +267,7 @@ function ProjectArt({ project }: { project: Project }) {
         {project.art === "drone" && <div className="emoji-art">🚁<small>PLANT DETECTION</small></div>}
         {project.art === "brain" && <div className="emoji-art">🧠<small>BRAIN BOOST</small></div>}
         {project.art === "goals" && <div className="emoji-art">⚡<small>DAILY CHALLENGES</small></div>}
-        {project.art === "embedded" && <div className="emoji-art">🤖<small>FARMING ROBOT</small></div>}
+        {project.art === "embedded" && <div className="emoji-art">🤖<small>{project.title === "ForkBots" ? "ROBOTICS ENGINEERING" : "FARMING ROBOT"}</small></div>}
         {project.art === "code" && <div className="emoji-art"><Code2 size={46}/><small>C PROGRAMMING</small></div>}
       </div>
       {project.image && !failed && (
@@ -363,10 +372,10 @@ function ShowcaseCard({ project }: { project: ShowcaseProject }) {
 }
 
 function FeaturedCard({ project, index }: { project: Project; index: number }) {
-  const Icon = [Layers3, Rocket, Video, Languages, ScanEye, GraduationCap, Gamepad2, Code2][index] ?? Code2;
+  const Icon = [Cpu, Layers3, Rocket, Video, Languages, ScanEye, GraduationCap, Gamepad2, Code2][index] ?? Code2;
   return (
     <article className={"featured-card tone-" + project.style}>
-      <div className="featured-category"><span className="category-icon"><Icon size={18}/></span><span>{["VISUAL ENGINE + EDTECH", "AI + SOFTWARE ENGINEERING", "INFOGRAPHICS + VIDEO", "EDTECH + LANGUAGES", "RESEARCH + SYSTEMS", "EDTECH + PRODUCT", "GAME DEVELOPMENT", "EDTECH + GAME DEVELOPMENT"][index] ?? "PROJECT"}</span></div>
+      <div className="featured-category"><span className="category-icon"><Icon size={18}/></span><span>{["ROBOTICS + AI ENGINEERING", "VISUAL ENGINE + EDTECH", "AI + SOFTWARE ENGINEERING", "INFOGRAPHICS + VIDEO", "EDTECH + LANGUAGES", "RESEARCH + SYSTEMS", "EDTECH + PRODUCT", "GAME DEVELOPMENT", "EDTECH + GAME DEVELOPMENT"][index] ?? "PROJECT"}</span></div>
       <h3>{project.title}</h3>
       <p className="project-subtitle">{project.subtitle}</p>
       {project.status && <span className="project-status">{project.status}</span>}
