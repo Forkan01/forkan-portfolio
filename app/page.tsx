@@ -386,7 +386,7 @@ function FeaturedCard({ project, index }: { project: Project; index: number }) {
         {project.demo && <IconLink href={project.demo} primary>{project.educationDemo ? "Playground" : "Live Demo"}</IconLink>}
         {project.educationDemo && <IconLink href={project.educationDemo}>Education Demo</IconLink>}
         {project.details && <IconLink href={project.details} primary>Experience</IconLink>}
-        {project.github && <IconLink href={project.github} primary={!project.demo && !project.githubPrivate} privateRepo={project.githubPrivate}><Github size={15} /> {project.githubPrivate ? "GitHub (private)" : "GitHub"}</IconLink>}
+        {project.github && <IconLink href={project.github} primary={!project.demo && !project.githubPrivate} privateRepo={project.githubPrivate}><Github size={15} /> {project.title === "ForkBots" ? "GitHub – Access upon request" : project.githubPrivate ? "GitHub (private)" : "GitHub"}</IconLink>}
       </div>
     </article>
   );
